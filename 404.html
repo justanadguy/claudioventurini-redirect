@@ -2,6 +2,17 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Claudio Venturini</title>
 <link rel="canonical" href="https://www.claudioventurini.com/">
-<script>location.replace('https://www.claudioventurini.com'+location.pathname+location.search+location.hash);</script>
-<meta http-equiv="refresh" content="0; url=https://www.claudioventurini.com/">
+<script>
+(function(){
+  var dest='https://www.claudioventurini.com';
+  try{
+    var now=Date.now(),t=+(sessionStorage.getItem('cvt')||0),n=+(sessionStorage.getItem('cvn')||0);
+    if(now-t>20000)n=0;
+    n++;sessionStorage.setItem('cvn',n);sessionStorage.setItem('cvt',now);
+    if(n>1)dest='https://claudioventurini.pages.dev';
+  }catch(e){}
+  location.replace(dest+location.pathname+location.search+location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://www.claudioventurini.com/"></noscript>
 </head><body style="background:#0f0f0f"><a href="https://www.claudioventurini.com/" style="color:#fff;font-family:sans-serif">www.claudioventurini.com</a></body></html>
